@@ -29,7 +29,7 @@ const sphere = document.getElementById("sphere");
 const logos = [...document.querySelectorAll(".tile img")];
 const items = logos.map((img, i) => {
   const el = document.createElement("span");
-  el.appendChild(img.cloneNode());
+  el.appendChild(img.cloneNode()).alt = "";
   sphere.appendChild(el);
   const y = 1 - (2 * (i + 0.5)) / logos.length;
   const r = Math.sqrt(1 - y * y),
@@ -115,14 +115,15 @@ if (window.gsap && !calm) {
     scrollTrigger: on(".big", { end: "top 55%", scrub: 1 }),
   });
 
-  gsap.to("#sphere", {
-    yPercent: 25,
-    ease: "none",
-    scrollTrigger: {
-      trigger: "header",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    },
-  });
+  if (innerWidth > 1100)
+    gsap.to("#sphere", {
+      yPercent: 25,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "header",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
 }
